@@ -1,0 +1,29 @@
+:root {
+  font-family: "Avenir", "Helvetica Neue", Arial, sans-serif;
+  color: #101010;
+  background: #f7f3ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+button {
+  width: fit-content;
+  padding: 10px 16px;
+  border: 1px solid #101010;
+  background: #fff;
+  cursor: pointer;
+}

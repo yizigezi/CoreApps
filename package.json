@@ -1,0 +1,49 @@
+{
+  "name": "coreapps",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "electron/dist/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:vite\" \"npm:dev:electron\" \"npm:dev:electron:watch\"",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on tcp:5173 file:electron/dist/main.js && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electronmon --watch electron/dist --ignore dist --ignore build electron/dist/main.js",
+    "dev:electron:watch": "tsc -p electron/tsconfig.json -w",
+    "build": "npm run build:renderer && npm run build:electron",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p electron/tsconfig.json",
+    "preview": "vite preview",
+    "pack": "electron-builder --dir",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "electron-updater": "^6.1.8",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3",
+    "electronmon": "^2.0.2",
+    "tsx": "^4.7.1",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.0",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.coreapps.app",
+    "productName": "CoreApps",
+    "files": [
+      "dist/**",
+      "electron/dist/**"
+    ],
+    "directories": {
+      "buildResources": "build"
+    }
+  }
+}
